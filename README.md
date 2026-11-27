@@ -73,12 +73,13 @@ survos_youtube:
     redirect_uri: 'https://my-app.example.org/youtube/oauth2callback'
 ```
 
+The bundle registers the `/youtube/oauth2callback` route itself (`route_prefix` moves it). Where
+authorization never happens, switch it off:
+
 ```yaml
-# config/routes/survos_youtube.yaml (dev-only import is enough)
-when@dev:
+when@prod:
     survos_youtube:
-        resource: '@SurvosYoutubeBundle/src/Controller/'
-        type: attribute
+        routes_enabled: false
 ```
 
 Register that exact URI on the OAuth client. `youtube:authorize` then opens the consent page in your

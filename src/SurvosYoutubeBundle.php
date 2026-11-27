@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Survos\YoutubeBundle;
 
 use Survos\Kit\AbstractSurvosBundle;
+use Survos\Kit\Routing\ConfigurableRoutesInterface;
+use Survos\Kit\Traits\HasConfigurableRoutes;
 use Survos\YoutubeBundle\Controller\OAuthCallbackController;
 use Survos\YoutubeBundle\Service\ClientFactory;
 use Survos\YoutubeBundle\Service\LoopbackAuthorization;
@@ -15,10 +17,13 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 // Symfony\Component\HttpKernel\Bundle\Bundle <-- Flex auto-registration marker (see Survos\Kit\AbstractSurvosBundle)
-final class SurvosYoutubeBundle extends AbstractSurvosBundle
+final class SurvosYoutubeBundle extends AbstractSurvosBundle implements ConfigurableRoutesInterface
 {
+    use HasConfigurableRoutes;
+
     public function configure(DefinitionConfigurator $definition): void
     {
+        $this->addRouteOptions($definition->rootNode()->children(), '');
         $definition->rootNode()->children()
             ->scalarNode('api_key')->defaultValue('')->end()
             ->scalarNode('client_id')->defaultValue('')->end()

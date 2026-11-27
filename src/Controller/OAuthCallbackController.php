@@ -10,9 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Google's redirect target for WebAuthorization (survos_youtube.redirect_uri). Import it only where
- * authorization happens, e.g. a dev-only route import:
- *   survos_youtube: { resource: '@SurvosYoutubeBundle/src/Controller/', type: attribute }.
+ * Google's redirect target for WebAuthorization (survos_youtube.redirect_uri). The bundle registers
+ * it (HasConfigurableRoutes); set survos_youtube.routes_enabled: false where authorization never happens.
  */
 final class OAuthCallbackController
 {
